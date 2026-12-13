@@ -67,9 +67,10 @@ small{color:var(--mut)}
 </main>
 <script src="calc.js"></script>
 <script>
-// Pegar aquí el enlace de pago cuando exista (Hotmart u otro) y poner el precio.
-const CHECKOUT_URL = "";
-const PRECIO_EXCEL = "US$9";
+// Cobro por Yape: el pedido llega por WhatsApp y el pago se coordina en el chat.
+// Número con código de país y sin signos (ej. "51XXXXXXXXX"). Vacío = todavía no se vende.
+const WHATSAPP = "";
+const PRECIO_EXCEL = "S/ 30";
 
 const form = document.getElementById("f");
 const num = n => n === null ? "no alcanza" : Math.round(n).toLocaleString("es-PE");
@@ -101,10 +102,11 @@ function contar(clave) {
 if (!sessionStorage.getItem("visto")) { sessionStorage.setItem("visto", "1"); contar("visitas"); }
 
 const b = document.getElementById("comprar");
-if (CHECKOUT_URL) b.textContent = "Comprar el Excel por " + PRECIO_EXCEL;
+if (WHATSAPP) b.textContent = "Pedir el Excel por WhatsApp (" + PRECIO_EXCEL + " con Yape)";
 b.onclick = () => {
   contar("clics");
-  if (CHECKOUT_URL) return void (location.href = CHECKOUT_URL);
+  if (WHATSAPP) return void (location.href = "https://wa.me/" + WHATSAPP + "?text=" +
+    encodeURIComponent("Hola, quiero el Excel de control contraentrega (" + PRECIO_EXCEL + ")."));
   b.disabled = true;
   set("aviso", "Todavía no está a la venta. Anotamos un clic anónimo para saber si vale la pena lanzarlo.");
 };
