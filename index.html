@@ -30,22 +30,22 @@ small{color:var(--mut)}
 <body>
 <main>
 <h1>¿Tu producto contraentrega deja ganancia?</h1>
-<p class="sub">Calculadora gratis, sin registro. Los valores iniciales son un ejemplo: cámbialos por los tuyos (cualquier moneda, sin puntos de miles).</p>
+<p class="sub">Calculadora gratis, sin registro. Los valores iniciales son un ejemplo: cámbialos por los tuyos (en soles o tu moneda, sin separador de miles).</p>
 <div class="grid">
   <form class="card" id="f">
-    <label>Precio de venta <input name="precio" type="number" min="0" step="any" value="89900"></label>
-    <label>Costo del producto <input name="costo" type="number" min="0" step="any" value="25000"></label>
-    <label>Flete de envío <input name="flete" type="number" min="0" step="any" value="15000"></label>
-    <label>Flete de devolución <input name="fleteDevolucion" type="number" min="0" step="any" value="12000"></label>
+    <label>Precio de venta <input name="precio" type="number" min="0" step="any" value="99"></label>
+    <label>Costo del producto <input name="costo" type="number" min="0" step="any" value="25"></label>
+    <label>Flete de envío <input name="flete" type="number" min="0" step="any" value="12"></label>
+    <label>Flete de devolución <input name="fleteDevolucion" type="number" min="0" step="any" value="10"></label>
     <label>Comisión de recaudo % <input name="comision" type="number" min="0" max="100" step="any" value="3"></label>
-    <label>Costo de confirmar cada pedido <input name="costoConfirmacion" type="number" min="0" step="any" value="500"></label>
-    <label>CPA (costo por pedido en anuncios) <input name="cpa" type="number" min="0" step="any" value="18000"></label>
+    <label>Costo de confirmar cada pedido <input name="costoConfirmacion" type="number" min="0" step="any" value="0.5"></label>
+    <label>CPA (costo por pedido en anuncios) <input name="cpa" type="number" min="0" step="any" value="20"></label>
     <label>% de pedidos que despachas <input name="confirmacion" type="number" min="0" max="100" step="any" value="80"></label>
     <label>% de despachos entregados <input name="entrega" type="number" min="0" max="100" step="any" value="70"></label>
     <label>Margen que quieres % <input name="margenObjetivo" type="number" min="0" max="90" step="any" value="20"></label>
   </form>
   <section class="card" aria-live="polite">
-    <small>Utilidad por cada 100 pedidos generados</small>
+    <small>Utilidad por cada 100 pedidos generados (S/ en el ejemplo)</small>
     <p class="big" id="utilidad"></p>
     <dl>
       <dt>Margen sobre lo cobrado</dt><dd id="margen"></dd>
@@ -72,7 +72,7 @@ const CHECKOUT_URL = "";
 const PRECIO_EXCEL = "US$9";
 
 const form = document.getElementById("f");
-const num = n => n === null ? "no alcanza" : Math.round(n).toLocaleString("es-CO");
+const num = n => n === null ? "no alcanza" : Math.round(n).toLocaleString("es-PE");
 const pct = n => n === null ? "no alcanza" : n.toFixed(1).replace(".", ",") + " %";
 const set = (id, t) => document.getElementById(id).textContent = t;
 
