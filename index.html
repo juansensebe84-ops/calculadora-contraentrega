@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="theme-color" content="#14633f">
 <title>Calculadora de rentabilidad contraentrega: CPA máximo y entrega mínima</title>
 <meta name="description" content="Calcula gratis y sin registro si tu producto contraentrega deja ganancia: CPA máximo, tasa de entrega mínima y precio sugerido.">
 <style>
@@ -30,7 +33,7 @@ small{color:var(--mut)}
 <body>
 <main>
 <h1>¿Tu producto contraentrega deja ganancia?</h1>
-<p class="sub">Calculadora gratis, sin registro. Los valores iniciales son un ejemplo: cámbialos por los tuyos (en soles o tu moneda, sin separador de miles).</p>
+<p class="sub"><strong>Gratis, sin registro y sin pagos mensuales.</strong> Los valores iniciales son un ejemplo: cámbialos por los tuyos (en soles o tu moneda, sin separador de miles).</p>
 <div class="grid">
   <form class="card" id="f">
     <label>Precio de venta <input name="precio" type="number" min="0" step="any" value="99"></label>
@@ -58,8 +61,14 @@ small{color:var(--mut)}
   </section>
 </div>
 <section class="card oferta">
+  <h2>Quédate con la app</h2>
+  <p>Instálala una vez y queda en tu celular, como una app más. Funciona sin internet. No es una suscripción: no hay pagos mensuales.</p>
+  <button id="instalar" type="button" hidden>Instalar en mi celular</button>
+  <p><small>En Android: abre esta página en Chrome, menú ⋮ → «Instalar app» o «Agregar a la pantalla principal». En iPhone: en Safari, Compartir → «Agregar a inicio».</small></p>
+</section>
+<section class="card oferta">
   <h2>Controla el resultado real, día por día</h2>
-  <p>La versión en Excel agrega: comparador de 10 productos, registro diario de anuncios, entregas y devoluciones con la ganancia real acumulada, y una tabla de escenarios de entrega y CPA.</p>
+  <p>La versión en Excel agrega: comparador de 10 productos, registro diario de anuncios, entregas y devoluciones con la ganancia real acumulada, y una tabla de escenarios de entrega y CPA. <strong>Un solo pago, sin mensualidad: el archivo es tuyo para siempre.</strong></p>
   <button id="comprar">Me interesa el Excel (US$9)</button>
   <p id="aviso" role="status"></p>
 </section>
@@ -100,6 +109,15 @@ function contar(clave) {
   fetch("https://abacus.jasoncameron.dev/hit/a200-calc-contraentrega/" + clave, { keepalive: true }).catch(() => {});
 }
 if (!sessionStorage.getItem("visto")) { sessionStorage.setItem("visto", "1"); contar("visitas"); }
+
+// App instalable: el navegador avisa cuando se puede instalar.
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+addEventListener("beforeinstallprompt", ev => {
+  ev.preventDefault();
+  const i = document.getElementById("instalar");
+  i.hidden = false;
+  i.onclick = () => { i.hidden = true; ev.prompt(); };
+});
 
 const b = document.getElementById("comprar");
 if (WHATSAPP) b.textContent = "Pedir el Excel por WhatsApp (" + PRECIO_EXCEL + " con Yape)";
