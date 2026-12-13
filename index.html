@@ -70,15 +70,14 @@ small{color:var(--mut)}
   <h2>Controla el resultado real, día por día</h2>
   <p>La versión en Excel agrega: comparador de 10 productos, registro diario de anuncios, entregas y devoluciones con la ganancia real acumulada, y una tabla de escenarios de entrega y CPA. <strong>Un solo pago, sin mensualidad: el archivo es tuyo para siempre.</strong></p>
   <button id="comprar">Me interesa el Excel (S/ 30)</button>
-  <p id="aviso" role="status"></p>
+  <p><small>Envía el mensaje «Quiero el Excel» a @juansensebe. Te respondemos con los datos para pagar y te lo enviamos a tu correo.</small></p>
 </section>
 <p><small>Los resultados son estimaciones a partir de tus datos. No incluyen impuestos ni gastos fijos y no garantizan ganancias. Nada de lo que escribes sale de tu navegador. Solo contamos visitas y clics en el botón, sin nombres ni correos (con el servicio abacus.jasoncameron.dev).</small></p>
 </main>
 <script src="calc.js"></script>
 <script>
-// Cobro por Yape: el pedido llega por WhatsApp y el pago se coordina en el chat.
-// Número con código de país y sin signos (ej. "51XXXXXXXXX"). Vacío = todavía no se vende.
-const WHATSAPP = "";
+// El pedido llega por mensaje de Instagram; el dueño responde con su Yape.
+const PEDIDOS = "https://ig.me/m/juansensebe";
 const PRECIO_EXCEL = "S/ 30";
 
 const form = document.getElementById("f");
@@ -120,13 +119,10 @@ addEventListener("beforeinstallprompt", ev => {
 });
 
 const b = document.getElementById("comprar");
-if (WHATSAPP) b.textContent = "Pedir el Excel por WhatsApp (" + PRECIO_EXCEL + " con Yape)";
+b.textContent = "Pedir el Excel por Instagram (" + PRECIO_EXCEL + " con Yape)";
 b.onclick = () => {
   contar("clics");
-  if (WHATSAPP) return void (location.href = "https://wa.me/" + WHATSAPP + "?text=" +
-    encodeURIComponent("Hola, quiero el Excel de control contraentrega (" + PRECIO_EXCEL + ")."));
-  b.disabled = true;
-  set("aviso", "Todavía no está a la venta. Anotamos un clic anónimo para saber si vale la pena lanzarlo.");
+  location.href = PEDIDOS;
 };
 </script>
 </body>
